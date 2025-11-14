@@ -39,21 +39,8 @@ private EditText answer;
             @Override
             public void onClick(View v) {
 
-                if(i==5){
-                    if(countCorrect>=3){
-                        Toast.makeText(MainActivity.this,"you aced the test! you got" + countCorrect + " questions right",Toast.LENGTH_SHORT).show();
 
-                    }
-                    else{
-                        Toast.makeText(MainActivity.this,"you failed the test! you got " + countCorrect + " questions right",Toast.LENGTH_SHORT).show();
-
-                    }
-                }
-                int answers = Integer.parseInt(answer.getText().toString());
-                int Answer = number1 + number2;
-                    Random random = new Random();
-                    int number1 = random.nextInt(100);
-                    int number2 = random.nextInt(100);
+               int answers = Integer.parseInt(answer.getText().toString());
                 if (answers == Answer) {
 
                     Toast.makeText(MainActivity.this,"correct",Toast.LENGTH_SHORT).show();
@@ -65,8 +52,19 @@ private EditText answer;
                 }
                     questions.setText(String.valueOf(number1) + " + " + String.valueOf(number2));
 
+                Random random = new Random();
+                int number1 = random.nextInt(100);
+                int number2 = random.nextInt(100);
+                if(i==5){
+                    if(countCorrect>=3){
+                        Toast.makeText(MainActivity.this,"you aced the test! you got" + countCorrect + " questions right",Toast.LENGTH_SHORT).show();
 
+                    }
+                    else{
+                        Toast.makeText(MainActivity.this,"you failed the test! you got " + countCorrect + " questions right",Toast.LENGTH_SHORT).show();
 
+                    }
+                }
 
 
             }
